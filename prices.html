@@ -1,0 +1,358 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Стоимость услуг — wizard's tower</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Gabriela&family=Kings&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0616;
+            background-image: radial-gradient(circle at 80% 40%, rgba(255, 120, 30, 0.45) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(255, 120, 30, 0.2) 0%, transparent 40%), radial-gradient(circle at 10% 20%, rgba(68, 25, 112, 0.6) 0%, transparent 50%), radial-gradient(circle at 50% 100%, rgba(212, 65, 122, 0.3) 0%, transparent 60%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+            font-family: 'EB Garamond', serif;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .font-kings {
+            font-family: 'Kings', cursive;
+        }
+
+        .font-gabriela {
+            font-family: 'Gabriela', serif;
+        }
+
+        .wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #c4b5fd;
+            text-decoration: none;
+            margin-bottom: 30px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+            .back-link:hover {
+                color: white;
+                gap: 12px;
+            }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+            .page-title h1 {
+                font-family: 'Gabriela', cursive;
+                font-size: 72px;
+                line-height: 1.1;
+                text-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+                letter-spacing: 2px;
+            }
+
+            .page-title span {
+                font-family: 'Gabriela', serif;
+                font-size: 20px;
+                letter-spacing: 4px;
+                display: block;
+                margin-top: 10px;
+                color: #d8b4fe;
+            }
+
+            .page-title .sub {
+                font-size: 18px;
+                color: #a78bfa;
+                margin-top: 15px;
+            }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .price-card {
+            background: rgba(31, 17, 56, 0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 30px 25px;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .price-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 35px -10px rgba(139, 92, 246, 0.3);
+                border-color: rgba(139, 92, 246, 0.7);
+            }
+
+        .card-icon {
+            font-size: 48px;
+            color: #d8b4fe;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-family: 'Gabriela', serif;
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+        }
+
+        .card-price {
+            font-family: 'Kings', cursive;
+            font-size: 48px;
+            color: #d8b4fe;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+
+            .card-price small {
+                font-family: 'EB Garamond', serif;
+                font-size: 18px;
+                color: #a78bfa;
+            }
+
+        .card-description {
+            font-size: 15px;
+            opacity: 0.85;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+            .features li {
+                font-size: 14px;
+                padding: 8px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+                .features li i {
+                    color: #8b5cf6;
+                    width: 20px;
+                }
+
+        .card-btn {
+            display: inline-block;
+            border: 1px solid #8b5cf6;
+            background: #351b58;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'EB Garamond', serif;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            text-align: center;
+            margin-top: auto;
+        }
+
+            .card-btn:hover {
+                background: #6d28d9;
+                border-color: #c4b5fd;
+                transform: scale(1.02);
+            }
+
+        .divider {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .page-title h1 {
+                font-size: 48px;
+            }
+
+            .pricing-grid {
+                gap: 20px;
+            }
+
+            .price-card {
+                padding: 25px 20px;
+            }
+
+            .card-price {
+                font-size: 42px;
+            }
+        }
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .page-title h1 {
+                font-size: 48px;
+            }
+
+            .pricing-grid {
+                gap: 20px;
+            }
+
+            .price-card {
+                padding: 25px 20px;
+            }
+
+            .card-price {
+                font-size: 42px;
+            }
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0b0616;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 5px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #6d28d9;
+            }
+       </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <a href="index.html" class="back-link">
+            <i class="fas fa-arrow-left"></i> На главную
+        </a>
+
+        <div class="page-title">
+            <h1>СТОИМОСТЬ<br><span>услуг</span></h1>
+            <div class="sub">Выберите подходящий вариант</div>
+        </div>
+
+        <div class="pricing-grid">
+
+            <div class="price-card">
+                <div class="card-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="card-title">Персональная игра</div>
+                <div class="card-price">3 000 ₽<small>/сессия</small></div>
+                <div class="card-description">
+                    Индивидуальная игра с мастером лично для вас. Полное погружение в сюжет.
+                </div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Личный мастер на 3-4 часа</li>
+                    <li><i class="fas fa-check"></i> Индивидуальный сценарий</li>
+                    <li><i class="fas fa-check"></i> Любая система по выбору</li>
+                    <li><i class="fas fa-check"></i> Отдельная комната</li>
+                </ul>
+                <a href="form.html" class="card-btn">Записаться</a>
+            </div>
+
+            <div class="price-card">
+                <div class="card-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="card-title">Запись на игру</div>
+                <div class="card-price">1 200 ₽<small>/человек</small></div>
+                <div class="card-description">
+                    Участие в регулярной игре с другими игроками. Отличный способ познакомиться с сообществом.
+                </div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Готовая группа (3-6 человек)</li>
+                    <li><i class="fas fa-check"></i> Профессиональный мастер</li>
+                    <li><i class="fas fa-check"></i> Все материалы включены</li>
+                    <li><i class="fas fa-check"></i> Длительность 4 часа</li>
+                </ul>
+                <a href="form.html" class="card-btn">Записаться</a>
+            </div>
+
+            <div class="price-card">
+                <div class="card-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="card-title">Аренда клуба</div>
+                <div class="card-price">1 500 ₽<small>/час</small></div>
+                <div class="card-description">
+                    Аренда уютного пространства для вашей игры. Вместимость до 8 человек.
+                </div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Отдельная комната</li>
+                    <li><i class="fas fa-check"></i> Wi-Fi, чай, печеньки</li>
+                    <li><i class="fas fa-check"></i> Проектор и доска</li>
+                    <li><i class="fas fa-check"></i> Мастера можно заказать отдельно</li>
+                </ul>
+                <a href="form.html" class="card-btn">Забронировать</a>
+            </div>
+
+            <div class="price-card">
+                <div class="card-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="card-title">Ночь игр</div>
+                <div class="card-price">5 000 ₽<small>/команда</small></div>
+                <div class="card-description">
+                    Ночное приключение от полуночи до утра. Эпические масштабы и эмоции.
+                </div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> 6-8 часов непрерывной игры</li>
+                    <li><i class="fas fa-check"></i> Ужин и напитки включены</li>
+                    <li><i class="fas fa-check"></i> Два мастера</li>
+                    <li><i class="fas fa-check"></i> Для группы до 8 человек</li>
+                </ul>
+                <a href="form.html" class="card-btn">Забронировать</a>
+            </div>
+        </div>
+
+        <div class="divider">
+            <img src="img/divider.png" alt="декор">
+        </div>
+
+        <div class="mt-8 text-center text-gray-400 text-sm">
+            <p>Все цены указаны за одну сессию. Для групп от 6 человек действуют скидки.</p>
+            <p class="mt-2">По вопросам корпоративных игр — свяжитесь с нами отдельно.</p>
+        </div>
+
+    </div>
+    <footer class="text-center py-8 text-xs text-gray-500">
+        &copy; 2026 wizard's tower. Все права защищены.
+    </footer>
+</body>
+</html>

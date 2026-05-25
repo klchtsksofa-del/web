@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оставить заявку — wizard's tower</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Gabriela&family=Kings&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .font-kings {
+            font-family: 'Kings', cursive;
+        }
+
+        .font-gabriela {
+            font-family: 'Gabriela', serif;
+        }
+
+        body {
+            background-color: #0b0616;
+            background-image: radial-gradient(circle at 80% 40%, rgba(255, 120, 30, 0.45) 0%, transparent 50%), radial-gradient(circle at 90% 80%, rgba(255, 120, 30, 0.2) 0%, transparent 40%), radial-gradient(circle at 10% 20%, rgba(68, 25, 112, 0.6) 0%, transparent 50%), radial-gradient(circle at 50% 100%, rgba(212, 65, 122, 0.3) 0%, transparent 60%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+            font-family: 'EB Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0b0616;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 5px;
+        }
+
+            ::-webkit-scrollbar-thumb:hover {
+                background: #6d28d9;
+            }
+
+        input, select, textarea {
+            background-color: #1f1138;
+            border: 1px solid #4c1d95;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            color: white;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+            input:focus, select:focus, textarea:focus {
+                outline: none;
+                border-color: #8b5cf6;
+                box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.3);
+            }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #d8b4fe;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-600 selection:text-white">
+
+    <header class="max-w-7xl mx-auto w-full border-b border-white/10 px-8 py-5 flex justify-between items-center relative z-20">
+        <div class="text-xl font-bold tracking-wider cursor-pointer hover:text-purple-300 transition">
+            <a href="index.html">tower.club</a>
+        </div>
+        <nav class="hidden md:flex space-x-10 text-sm text-gray-300">
+            <a href="index.html#about" class="hover:text-white transition">О нас</a>
+            <a href="index.html#masters" class="hover:text-white transition">Наши мастера</a>
+            <a href="index.html#location" class="hover:text-white transition">Локация</a>
+            <a href="index.html#contacts" class="hover:text-white transition">Контакты</a>
+        </nav>
+        <div class="hidden md:block text-sm font-semibold border-b border-white pb-0.5 cursor-pointer hover:text-purple-300 hover:border-purple-300 transition">
+            Что такое НРИ?
+        </div>
+    </header>
+
+    <main class="relative">
+        <section class="max-w-2xl mx-auto px-8 pt-12 pb-24">
+            <a href="index.html" class="inline-flex items-center gap-2 text-purple-300 hover:text-white transition mb-8">
+                <i class="fas fa-arrow-left"></i> На главную
+            </a>
+
+            <div class="text-center mb-10">
+                <h1 class="font-gabriela text-5xl md:text-7xl mb-4">Заявка</h1>
+                <div class="w-24 h-0.5 bg-purple-500 mx-auto mb-6"></div>
+                <p class="text-gray-300 text-lg">Заполните форму, и мы свяжемся с вами</p>
+            </div>
+
+            <form action="#" method="POST" class="bg-[#1f1138]/50 backdrop-blur-sm rounded-2xl p-8 border border-purple-500/20">
+                <div class="mb-6">
+                    <label for="name">Ваше имя <span class="text-purple-400">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="Как к вам обращаться?">
+                </div>
+
+                <div class="mb-6">
+                    <label for="phone">Телефон <span class="text-purple-400">*</span></label>
+                    <input type="tel" id="phone" name="phone" required placeholder="+7 (___) ___-__-__">
+                </div>
+
+                <div class="mb-6">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.ru">
+                </div>
+
+                <div class="mb-6">
+                    <label for="master">Выберите мастера</label>
+                    <select id="master" name="master">
+                        <option value="">Любой мастер</option>
+                        <option value="michaela">Михаэля (стратег, 9 лет)</option>
+                        <option value="maxim">Максим (рассказчик, 2 года)</option>
+                        <option value="ada">Ада (хардкор, 15 лет)</option>
+                        <option value="vera">Вера (исследователь, 6 лет)</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label for="game">Какую игру хотели бы попробовать?</label>
+                    <select id="game" name="game">
+                        <option value="">Не выбрано</option>
+                        <option value="dnd">Dungeons & Dragons</option>
+                        <option value="pathfinder">Pathfinder</option>
+                        <option value="cyberpunk">Cyberpunk RED</option>
+                        <option value="cthulhu">Call of Cthulhu</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+
+                <div class="mb-8">
+                    <label for="message">Пожелания или комментарий</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Расскажите, что бы вам хотелось..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full border border-purple-500 bg-[#351b58] hover:bg-purple-600 text-white px-8 py-4 text-lg font-semibold tracking-wide transition shadow-lg rounded-sm">
+                    Отправить заявку
+                </button>
+
+                <p class="text-xs text-gray-400 text-center mt-6">
+                    Нажимая на кнопку, вы соглашаетесь c обработкой персональных данных
+                </p>
+            </form>
+
+            <div class="flex justify-center mt-12">
+                <img src="img/divider.png" alt="декор">
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-8 text-xs text-gray-500 border-t border-white/10">
+        &copy; 2026 wizard's tower. Все права защищены.
+    </footer>
+</body>
+</html>
